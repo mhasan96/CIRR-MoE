@@ -5,7 +5,7 @@
 
 **Mehedi Hasan · Aniqua Nusrat Zereen · Mohammad M. Abdullah-Al-Wadud · Jia Uddin**
 
-[Manuscript](paper/paper.pdf) · [Results](#reported-results) · [Reliability](#decision-specific-reliability) · [Code availability](#code-availability)
+[Manuscript](paper/paper.pdf) · [Results](#results) · [Reliability](#decision-specific-reliability) · [Code availability](#code-availability)
 
 **Expert selection · Prediction error risk · Unfamiliar inputs**
 
@@ -13,13 +13,13 @@
 
 ![CIRR-MoE architecture and decision flow](assets/architecture.png)
 
-*Figure 2 from the accompanying manuscript.*
+*Expert routing, error-risk estimation, and unfamiliar-input detection.*
 
 ## Overview
 
 CIRR-MoE addresses three questions: **which model is best suited to an input**, **whether the combined prediction is likely to be wrong**, and **whether the input differs from the training data**. It learns how to weight the models from their out-of-fold prediction errors. Separate components estimate error risk, detect unfamiliar conditions, and calibrate prediction intervals. The system can also abstain from making a prediction when risk is high.
 
-**Research status:** manuscript under review; acceptance is not claimed. This repository contains the author-supplied [manuscript](paper/paper.pdf), selected figures, and documentation of its reported experiments.
+**Research status:** manuscript under review.
 
 ## Method
 
@@ -44,9 +44,7 @@ Development folds are used to fit the reliability models and select routing temp
 
 EngineFaultDB RPM is an operating-state target, **not remaining useful life**. Its strong Speed-RPM correlation (r = 0.99689) helps explain the very high R². C-MAPSS provides the distinct external RUL experiment.
 
-## Reported results
-
-These values are transcribed from the accompanying manuscript and have not been independently rerun for this repository.
+## Results
 
 | Task | Metric | CIRR-MoE |
 | --- | --- | ---: |
@@ -73,11 +71,11 @@ These values are transcribed from the accompanying manuscript and have not been 
 
 ![External C-MAPSS FD001 regression results](assets/rul-results.png)
 
-*Figure 4: the manuscript's engine-grouped RUL comparison.*
+*Remaining-useful-life prediction on held-out C-MAPSS FD001 engines.*
 
 ## Decision-specific reliability
 
-| Evaluation | Reported result |
+| Evaluation | Result |
 | --- | ---: |
 | Regression failure-risk AUROC | 0.79905 |
 | Classification error-awareness AUROC | 0.94074 |
@@ -103,12 +101,12 @@ Ablation experiments test the contribution of cross-fitting, routing, model disa
 
 ## Code availability
 
-**Code will be available upon acceptance of the paper.** The current release contains documentation and figures; it does not yet contain training scripts, dataset manifests, model artifacts, or a runnable reproduction package.
+**Code will be available upon acceptance of the paper.** Training scripts and model files will accompany the code release.
 
 ## Reference
 
 Mehedi Hasan, Aniqua Nusrat Zereen, Mohammad M. Abdullah-Al-Wadud, and Jia Uddin. *CIRR-MoE: Cross-Inductive Reliability-Guided Mixture of Experts for Decision-Specific Trustworthy Industrial Prediction*. Manuscript, 2026. [PDF](paper/paper.pdf).
 
-See [figure provenance](assets/README.md). Dataset redistribution and use remain subject to the respective original providers' terms.
+See [figures](assets/README.md). Dataset redistribution and use remain subject to the respective original providers' terms.
 
 [Research profile](https://github.com/mhasan96) · [Website](https://sites.google.com/view/i-am-mehedi) · [Contact](mailto:hasanme1@msu.edu)
