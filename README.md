@@ -7,7 +7,7 @@
 
 [Manuscript](paper/paper.pdf) · [Results](#reported-results) · [Reliability](#decision-specific-reliability) · [Code availability](#code-availability)
 
-**Expert competence · Prediction-failure risk · Open-world unfamiliarity**
+**Expert selection · Prediction error risk · Unfamiliar inputs**
 
 </div>
 
@@ -17,21 +17,21 @@
 
 ## Overview
 
-CIRR-MoE treats three deployment questions separately: **which expert is locally competent**, **whether the fused prediction is likely to fail**, and **whether the input is unfamiliar**. It learns sample-specific routing from genuine out-of-fold expert errors and combines that routing with failure-aware abstention, unknown-condition detection, and reliability-conditioned conformal inference.
+CIRR-MoE addresses three questions: **which model is best suited to an input**, **whether the combined prediction is likely to be wrong**, and **whether the input differs from the training data**. It learns how to weight the models from their out-of-fold prediction errors. Separate components estimate error risk, detect unfamiliar conditions, and calibrate prediction intervals. The system can also abstain from making a prediction when risk is high.
 
 **Research status:** manuscript under review; acceptance is not claimed. This repository contains the author-supplied [manuscript](paper/paper.pdf), selected figures, and documentation of its reported experiments.
 
 ## Method
 
-The heterogeneous expert bank comprises **XGBoost, CatBoost, LightGBM, ExtraTrees, and histogram gradient boosting**. Cross-fitting produces held-out predictions and losses, which supervise competence estimates rather than deriving trust from in-sample fit.
+The five models are **XGBoost, CatBoost, LightGBM, ExtraTrees, and histogram gradient boosting**. Cross-fitting generates predictions for samples excluded from each model's training fold. Their errors are used to learn which models to trust for each input.
 
 | Quantity | Question | Use |
 | --- | --- | --- |
-| R_C | Which expert should receive responsibility for this sample? | Temperature-controlled routing and fusion |
+| R_C | Which model should have more weight for this input? | Temperature-controlled routing and fusion |
 | R_F | Is the final prediction likely to fail? | Risk ranking, abstention, interval scaling |
-| R_O | Is the sample outside familiar support? | Unknown-condition detection and rejection |
+| R_O | Does this input differ from the training data? | Unknown-condition detection and rejection |
 
-Development folds determine reliability models and routing temperatures. Pseudo-open development withholds known classes; the final true-unknown classes remain separate from that development process.
+Development folds are used to fit the reliability models and select routing temperatures. Some known classes are withheld during development to simulate unfamiliar inputs. The unknown classes used in final evaluation remain separate.
 
 ## Benchmarks and protocols
 
@@ -91,14 +91,14 @@ These values are transcribed from the accompanying manuscript and have not been 
 
 *Figure 9: reliability-conditioned conformal coverage. The high-risk-quartile result is an empirical subgroup measurement, not a general conditional-coverage guarantee.*
 
-Component ablations examine cross-fitting, reliability routing, disagreement features, the failure head, the OOD module, and conformal calibration. Expert-removal and sensor-noise experiments examine complementary expert behavior and degradation under corruption.
+Ablation experiments test the contribution of cross-fitting, routing, model disagreement, error-risk estimation, out-of-distribution detection, and conformal calibration. Further tests remove individual models or add sensor noise to assess how performance changes.
 
 ## Interpretation and limitations
 
-- EngineFaultDB lacks true acquisition-session identifiers, limiting prospective session-aware conclusions.
-- PHM archive grouping reduces sibling leakage but leaves a smaller effective evaluation sample for unknown-condition estimates.
+- EngineFaultDB lacks true acquisition-session identifiers, so performance on new acquisition sessions remains uncertain.
+- PHM archive grouping keeps related records together, reducing leakage between splits. It also leaves fewer independent groups for evaluating unknown conditions.
 - Different reliability signals perform best on different tasks: unfamiliarity and prediction error are not interchangeable.
-- Selective results concern accepted subsets; perfect scores at low retained coverage do not describe the full population.
+- Results after abstention apply only to the retained samples. Perfect scores on a small retained subset do not describe performance on all inputs.
 - Conformal guarantees depend on exchangeability; distribution shift and sensor corruption can invalidate transferred calibration.
 
 ## Code availability
